@@ -305,6 +305,22 @@ test('new VFile(options?)', async function (t) {
 
     assert.throws(
       function () {
+        file.basename = '.'
+      },
+      /Error: `basename` cannot be `\.` or `\.\.`/,
+      'should throw when setting `.`'
+    )
+
+    assert.throws(
+      function () {
+        file.basename = '..'
+      },
+      /Error: `basename` cannot be `\.` or `\.\.`/,
+      'should throw when setting `..`'
+    )
+
+    assert.throws(
+      function () {
         file.basename = path.join('charlie', 'delta.js')
       },
       new RegExp(
