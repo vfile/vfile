@@ -305,6 +305,22 @@ test('new VFile(options?)', async function (t) {
 
     assert.throws(
       function () {
+        file.basename = '.'
+      },
+      /Error: `basename` cannot be `\.` or `\.\.`/,
+      'should throw when setting `.`'
+    )
+
+    assert.throws(
+      function () {
+        file.basename = '..'
+      },
+      /Error: `basename` cannot be `\.` or `\.\.`/,
+      'should throw when setting `..`'
+    )
+
+    assert.throws(
+      function () {
         file.basename = path.join('charlie', 'delta.js')
       },
       new RegExp(
@@ -419,6 +435,22 @@ test('new VFile(options?)', async function (t) {
         'Error: `stem` cannot be a path: did not expect `\\' + path.sep + '`'
       ),
       'should throw when setting a path'
+    )
+
+    assert.throws(
+      function () {
+        file.stem = '.'
+      },
+      /Error: `stem` cannot be `\.` or `\.\.`/,
+      'should throw when setting `.`'
+    )
+
+    assert.throws(
+      function () {
+        file.stem = '..'
+      },
+      /Error: `stem` cannot be `\.` or `\.\.`/,
+      'should throw when setting `..`'
     )
   })
 
