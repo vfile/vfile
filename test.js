@@ -436,6 +436,22 @@ test('new VFile(options?)', async function (t) {
       ),
       'should throw when setting a path'
     )
+
+    assert.throws(
+      function () {
+        file.stem = '.'
+      },
+      /Error: `stem` cannot be `\.` or `\.\.`/,
+      'should throw when setting `.`'
+    )
+
+    assert.throws(
+      function () {
+        file.stem = '..'
+      },
+      /Error: `stem` cannot be `\.` or `\.\.`/,
+      'should throw when setting `..`'
+    )
   })
 
   await t.test('#message(reason[, position][, origin])', function () {
