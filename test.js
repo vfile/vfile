@@ -10,6 +10,8 @@ import test from 'node:test'
 import {fileURLToPath} from 'node:url'
 import {VFile} from 'vfile'
 import {minpath} from './lib/minpath.browser.js'
+import {minproc} from './lib/minproc.browser.js'
+import {urlToPath} from './lib/minurl.browser.js'
 
 /* eslint-disable no-undef -- used to get errors. */
 /** @type {Error} */
@@ -951,6 +953,74 @@ test('minpath (POSIX path for browsers)', async function (t) {
 
     // Extra tests for `vfile` to reach coverage.
     assert.strictEqual(minpath.join('a', '..'), '.')
+  })
+})
+
+test('minproc (for browsers)', function () {
+  assert.equal(minproc.cwd(), '/')
+})
+
+test('minurl (for browsers)', async function (t) {
+  await t.test('should support a URL', function () {
+    assert.equal(urlToPath(new URL('file:///a/b.js')), '/a/b.js')
+  })
+
+  await t.test('should support a string', function () {
+    assert.equal(urlToPath('file:///a/b.js'), '/a/b.js')
+  })
+
+  await t.test('should decode percent-encoded characters', function () {
+    assert.equal(urlToPath('file:///a%20b%2Ec%25'), '/a b.c%')
+  })
+
+  await t.test('should support `localhost`', function () {
+    assert.equal(urlToPath('file://localhost/a'), '/a')
+  })
+
+  await t.test('should fail on other values', function () {
+    assert.throws(
+      function () {
+        // @ts-expect-error: check if this produces a runtime error.
+        urlToPath(1)
+      },
+      {code: 'ERR_INVALID_ARG_TYPE'}
+    )
+  })
+
+  await t.test('should fail on other protocols', function () {
+    assert.throws(
+      function () {
+        urlToPath('https://example.com')
+      },
+      {code: 'ERR_INVALID_URL_SCHEME'}
+    )
+  })
+
+  await t.test('should fail on other hosts', function () {
+    assert.throws(
+      function () {
+        urlToPath('file://example.com/a')
+      },
+      {code: 'ERR_INVALID_FILE_URL_HOST'}
+    )
+  })
+
+  await t.test('should fail on an encoded slash (uppercase)', function () {
+    assert.throws(
+      function () {
+        urlToPath('file:///a%2Fb')
+      },
+      {code: 'ERR_INVALID_FILE_URL_PATH'}
+    )
+  })
+
+  await t.test('should fail on an encoded slash (lowercase)', function () {
+    assert.throws(
+      function () {
+        urlToPath('file:///a%2fb')
+      },
+      {code: 'ERR_INVALID_FILE_URL_PATH'}
+    )
   })
 })
 
