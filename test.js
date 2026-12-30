@@ -150,6 +150,83 @@ test('new VFile(options?)', async function (t) {
     assert.equal(file.testing, testing)
   })
 
+  await t.test('should accept a null-prototype options object', function () {
+    const options = /** @type {Record<string, unknown>} */ (Object.create(null))
+    options.value = 'alpha'
+    const file = new VFile(options)
+
+    assert.equal(file.value, 'alpha')
+    assert.deepEqual(file.history, [])
+    assert.equal(file.cwd, process.cwd())
+  })
+
+  await t.test(
+    'should accept an object with a custom prototype below `Object.prototype`',
+    function () {
+      const proto = {cwd: '/custom', custom: true, path: 'example.md'}
+      const options = /** @type {Record<string, unknown>} */ (
+        Object.create(proto)
+      )
+      const file = new VFile(options)
+
+      assert.equal(file.cwd, '/custom')
+      assert.equal(file.path, 'example.md')
+      // @ts-expect-error It’s recommended to use `data` for custom fields, but it works in the runtime.
+      assert.equal(file.custom, true)
+    }
+  )
+
+  await t.test(
+    'should ignore properties polluted on `Object.prototype`',
+    function () {
+      const objectPrototype = Reflect.getPrototypeOf({})
+      assert.ok(objectPrototype)
+
+      Object.defineProperty(objectPrototype, 'history', {
+        configurable: true,
+        enumerable: true,
+        writable: true,
+        value: {push() {}}
+      })
+      Object.defineProperty(objectPrototype, 'cwd', {
+        configurable: true,
+        enumerable: true,
+        writable: true,
+        value: '/polluted'
+      })
+      Object.defineProperty(objectPrototype, 'polluted', {
+        configurable: true,
+        enumerable: true,
+        writable: true,
+        value: true
+      })
+
+      try {
+        const fromString = new VFile('alpha')
+        assert.equal(fromString.value, 'alpha')
+        assert.deepEqual(fromString.history, [])
+        assert.equal(fromString.cwd, process.cwd())
+        assert.equal(Object.hasOwn(fromString, 'polluted'), false)
+
+        const fromObject = new VFile({value: 'bravo'})
+        assert.equal(fromObject.value, 'bravo')
+        assert.deepEqual(fromObject.history, [])
+        assert.equal(fromObject.cwd, process.cwd())
+        assert.equal(Object.hasOwn(fromObject, 'polluted'), false)
+
+        const original = new VFile({path: path.join('path', 'to', 'file.js')})
+        const clone = new VFile(original)
+        assert.deepEqual(clone.history, original.history)
+        assert.equal(clone.path, original.path)
+        assert.equal(Object.hasOwn(clone, 'polluted'), false)
+      } finally {
+        Reflect.deleteProperty(objectPrototype, 'history')
+        Reflect.deleteProperty(objectPrototype, 'cwd')
+        Reflect.deleteProperty(objectPrototype, 'polluted')
+      }
+    }
+  )
+
   await t.test('#toString()', function () {
     assert.equal(
       new VFile().toString(),
