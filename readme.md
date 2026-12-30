@@ -140,7 +140,7 @@ console.log(file.messages)
 
 Yields:
 
-```txt
+```text
 [
   [~/index.text:1:8: Unexpected unknown word `braavo`, did you mean `bravo`?] {
     ancestors: undefined,
@@ -523,7 +523,7 @@ There are also well-known fields on messages, see
   — convert between positional and offset locations
 * [`vfile-matter`](https://github.com/vfile/vfile-matter)
   — parse the YAML front matter
-* [`vfile-message`](https://github.com/vfile/vfile-message)
+* [`vfile-message`][vmessage]
   — create a file message
 * [`vfile-messages-to-vscode-diagnostics`](https://github.com/shinnn/vfile-messages-to-vscode-diagnostics)
   — transform file messages to VS Code diagnostics
@@ -716,80 +716,6 @@ for contributing commits since!
 
 <!-- Definitions -->
 
-[build-badge]: https://github.com/vfile/vfile/workflows/main/badge.svg
-
-[build]: https://github.com/vfile/vfile/actions
-
-[coverage-badge]: https://img.shields.io/codecov/c/github/vfile/vfile.svg
-
-[coverage]: https://codecov.io/github/vfile/vfile
-
-[downloads-badge]: https://img.shields.io/npm/dm/vfile.svg
-
-[downloads]: https://www.npmjs.com/package/vfile
-
-[size-badge]: https://img.shields.io/badge/dynamic/json?label=minzipped%20size\&query=$.size.compressedSize\&url=https://deno.bundlejs.com/?q=vfile
-
-[size]: https://bundlejs.com/?q=vfile
-
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
-
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
-
-[collective]: https://opencollective.com/unified
-
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
-
-[chat]: https://github.com/vfile/vfile/discussions
-
-[npm]: https://docs.npmjs.com/cli/install
-
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
-
-[esmsh]: https://esm.sh
-
-[typescript]: https://www.typescriptlang.org
-
-[health]: https://github.com/vfile/.github
-
-[contributing]: https://github.com/vfile/.github/blob/main/contributing.md
-
-[support]: https://github.com/vfile/.github/blob/main/support.md
-
-[coc]: https://github.com/vfile/.github/blob/main/code-of-conduct.md
-
-[license]: license
-
-[author]: https://wooorm.com
-
-[unified]: https://github.com/unifiedjs/unified
-
-[vinyl]: https://github.com/gulpjs/vinyl
-
-[site]: https://unifiedjs.com
-
-[unist]: https://github.com/syntax-tree/unist#list-of-utilities
-
-[reporter]: https://github.com/vfile/vfile-reporter
-
-[vmessage]: https://github.com/vfile/vfile-message
-
-[vfile-message-options]: https://github.com/vfile/vfile-message#options
-
-[mdn-uint8-array]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
-
-[source-map]: https://github.com/mozilla/source-map/blob/58819f0/source-map.d.ts#L15-L23
-
-[file-url-to-path]: https://nodejs.org/api/url.html#url_url_fileurltopath_url
-
-[governance]: https://github.com/unifiedjs/collective
-
-[api-vfile-messages]: #filemessages
-
-[api-vfile-message]: #vfilemessagereason-options
-
-[api-vfile]: #vfileoptions
-
 [api-compatible]: #compatible
 
 [api-data]: #data
@@ -807,3 +733,77 @@ for contributing commits since!
 [api-reporter-settings]: #reportersettings
 
 [api-value]: #value
+
+[api-vfile]: #vfileoptions
+
+[api-vfile-message]: #vfilemessagereason-options
+
+[api-vfile-messages]: #filemessages
+
+[author]: https://wooorm.com
+
+[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+
+[build]: https://github.com/vfile/vfile/actions
+
+[build-badge]: https://github.com/vfile/vfile/workflows/main/badge.svg
+
+[chat]: https://github.com/vfile/vfile/discussions
+
+[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+
+[coc]: https://github.com/vfile/.github/blob/main/code-of-conduct.md
+
+[collective]: https://opencollective.com/unified
+
+[contributing]: https://github.com/vfile/.github/blob/main/contributing.md
+
+[coverage]: https://codecov.io/github/vfile/vfile
+
+[coverage-badge]: https://img.shields.io/codecov/c/github/vfile/vfile.svg
+
+[downloads]: https://www.npmjs.com/package/vfile
+
+[downloads-badge]: https://img.shields.io/npm/dm/vfile.svg
+
+[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+
+[esmsh]: https://esm.sh
+
+[file-url-to-path]: https://nodejs.org/api/url.html#url_url_fileurltopath_url
+
+[governance]: https://github.com/unifiedjs/collective
+
+[health]: https://github.com/vfile/.github
+
+[license]: license
+
+[mdn-uint8-array]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
+
+[npm]: https://docs.npmjs.com/cli/install
+
+[reporter]: https://github.com/vfile/vfile-reporter
+
+[site]: https://unifiedjs.com
+
+[size]: https://bundlejs.com/?q=vfile
+
+[size-badge]: https://img.shields.io/badge/dynamic/json?label=minzipped%20size\&query=$.size.compressedSize\&url=https://deno.bundlejs.com/?q=vfile
+
+[source-map]: https://github.com/mozilla/source-map/blob/58819f0/source-map.d.ts#L15-L23
+
+[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+
+[support]: https://github.com/vfile/.github/blob/main/support.md
+
+[typescript]: https://www.typescriptlang.org
+
+[unified]: https://github.com/unifiedjs/unified
+
+[unist]: https://github.com/syntax-tree/unist#list-of-utilities
+
+[vfile-message-options]: https://github.com/vfile/vfile-message#options
+
+[vinyl]: https://github.com/gulpjs/vinyl
+
+[vmessage]: https://github.com/vfile/vfile-message

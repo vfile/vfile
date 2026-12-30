@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url'
 import {VFile} from 'vfile'
 import {minpath} from './lib/minpath.browser.js'
 
-/* eslint-disable no-undef */
+/* eslint-disable no-undef -- used to get errors. */
 /** @type {Error} */
 let exception
 /** @type {Error} */
@@ -55,7 +55,9 @@ test('core', async function () {
 })
 
 test('new VFile(options?)', async function (t) {
-  assert.ok(new VFile() instanceof VFile, 'should work with new')
+  await t.test('should work with new', function () {
+    assert.ok(new VFile() instanceof VFile)
+  })
 
   await t.test('should accept missing options', function () {
     const file = new VFile()
@@ -239,9 +241,10 @@ test('new VFile(options?)', async function (t) {
       'should support setting a URL'
     )
 
+    let u = new URL('https://example.com')
+
     assert.throws(
       function () {
-        const u = new URL('https://example.com')
         file = new VFile(u)
       },
       /The URL must be of scheme file/,
@@ -251,10 +254,11 @@ test('new VFile(options?)', async function (t) {
     if (process.platform !== 'win32') {
       // Windows allows this just fine:
       // <https://github.com/nodejs/node/blob/fcf8ba4/lib/internal/url.js#L1369>
+      u = new URL('file:')
+      u.hostname = 'a.com'
+
       assert.throws(
         function () {
-          const u = new URL('file:')
-          u.hostname = 'a.com'
           file = new VFile(u)
         },
         /File URL host must be/,
@@ -262,10 +266,11 @@ test('new VFile(options?)', async function (t) {
       )
     }
 
+    u = new URL('file:')
+    u.pathname = 'a/b%2fc'
+
     assert.throws(
       function () {
-        const u = new URL('file:')
-        u.pathname = 'a/b%2fc'
         file = new VFile(u)
       },
       /File URL path must not include encoded/,
@@ -477,7 +482,7 @@ test('new VFile(options?)', async function (t) {
     assert.equal(message.fatal, false)
     assert.equal(message.line, undefined)
     assert.equal(message.column, undefined)
-    assert.deepEqual(message.place, undefined)
+    assert.equal(message.place, undefined)
 
     assert.equal(
       String(message),
@@ -494,7 +499,7 @@ test('new VFile(options?)', async function (t) {
     )
 
     assert.equal(
-      String(message.stack || '').split('\n')[0],
+      String(message.stack || '').split('\n', 1)[0],
       'ReferenceError: variable is not defined',
       'should accept an error (2)'
     )
@@ -504,7 +509,7 @@ test('new VFile(options?)', async function (t) {
     assert.equal(message.message, 'foo', 'should accept a changed error (1)')
 
     assert.equal(
-      String(message.stack || '').split('\n')[0],
+      String(message.stack || '').split('\n', 1)[0],
       'ReferenceError: foo',
       'should accept a changed error (2)'
     )
@@ -562,7 +567,7 @@ test('new VFile(options?)', async function (t) {
       'should accept a node (3)'
     )
 
-    const position = literalNode.position
+    const {position} = literalNode
     message = new VFile().message('test', position)
 
     assert.deepEqual(message.place, position, 'should accept a position (1)')
@@ -647,7 +652,7 @@ test('new VFile(options?)', async function (t) {
 // <https://github.com/browserify/path-browserify/tree/master/test>
 test('minpath (POSIX path for browsers)', async function (t) {
   /** @type {Array<unknown>} */
-  const typeErrorTests = [true, false, 7, null, {}, undefined, [], Number.NaN]
+  const typeErrorTests = [true, false, 7, null, {}, undefined, [], NaN]
 
   await t.test('basename', function () {
     let index = -1
@@ -910,9 +915,14 @@ test('minpath (POSIX path for browsers)', async function (t) {
 })
 
 /**
+ * Clean a stack.
+ *
  * @param {string | undefined} stack
+ *   Stack.
  * @param {number} max
+ *   Maximum number of lines.
  * @returns {string}
+ *   Clean stack.
  */
 function cleanStack(stack, max) {
   return String(stack || '')
