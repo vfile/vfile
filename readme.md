@@ -728,7 +728,7 @@ for contributing commits since!
 
 [downloads]: https://www.npmjs.com/package/vfile
 
-[size-badge]: https://img.shields.io/badge/dynamic/json?label=minzipped%20size&query=$.size.compressedSize&url=https://deno.bundlejs.com/?q=vfile
+[size-badge]: https://img.shields.io/badge/dynamic/json?label=minzipped%20size\&query=$.size.compressedSize\&url=https://deno.bundlejs.com/?q=vfile
 
 [size]: https://bundlejs.com/?q=vfile
 
