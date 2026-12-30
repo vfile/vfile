@@ -150,6 +150,7 @@ test('new VFile(options?)', async function (t) {
     assert.equal(file.custom, true)
     // @ts-expect-error It’s recommended to use `data` for custom fields, but it works in the runtime.
     assert.equal(file.testing, testing)
+    assert.equal(new VFile({result: null}).result, null, 'should keep `null`')
   })
 
   await t.test('#toString()', function () {
@@ -157,6 +158,18 @@ test('new VFile(options?)', async function (t) {
       new VFile().toString(),
       '',
       'should return `""` without content'
+    )
+
+    assert.equal(
+      new VFile({value: null}).toString(),
+      '',
+      'should return `""` w/ `value: null`'
+    )
+
+    assert.equal(
+      new VFile({value: undefined}).toString(),
+      '',
+      'should return `""` w/ `value: undefined`'
     )
 
     assert.equal(
@@ -196,6 +209,33 @@ test('new VFile(options?)', async function (t) {
     )
 
     assert.equal(new VFile({cwd: '/'}).cwd, '/', 'should be settable')
+
+    assert.equal(
+      new VFile({cwd: null}).cwd,
+      process.cwd(),
+      'should ignore `null`'
+    )
+
+    assert.equal(
+      new VFile({cwd: undefined}).cwd,
+      process.cwd(),
+      'should ignore `undefined`'
+    )
+  })
+
+  await t.test('.data', function () {
+    assert.deepEqual(new VFile().data, {}, 'should start as `{}`')
+    assert.deepEqual(
+      new VFile({data: {a: 1}}).data,
+      {a: 1},
+      'should be settable'
+    )
+    assert.deepEqual(new VFile({data: null}).data, {}, 'should ignore `null`')
+    assert.deepEqual(
+      new VFile({data: undefined}).data,
+      {},
+      'should ignore `undefined`'
+    )
   })
 
   await t.test('.path', function () {
