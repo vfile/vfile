@@ -45,10 +45,6 @@ export interface Map {
    */
   names: Array<string>
   /**
-   * An array of contents of the original source files.
-   */
-  sourcesContent?: Array<string> | undefined
-  /**
    * The URL root from which all sources are relative.
    */
   sourceRoot?: string | undefined
@@ -56,6 +52,10 @@ export interface Map {
    * An array of URLs to the original source files.
    */
   sources: Array<string>
+  /**
+   * An array of contents of the original source files.
+   */
+  sourcesContent?: Array<string> | undefined
   /**
    * Which version of the source map spec this map is following.
    */
@@ -82,16 +82,18 @@ export interface DataMap {
 /**
  * Custom info.
  *
- * Known attributes can be added to {@linkcode DataMap}
+ * Known attributes can be added to {@linkcode DataMap}.
  */
 export type Data = Record<string, unknown> & Partial<DataMap>
 
 /**
  * Configuration.
+ *
+ * Arbitrary fields are shallow copied over to the new file.
  */
 export interface Options {
   /**
-   * Arbitrary fields that will be shallow copied over to the new file.
+   * Arbitrary fields that are shallow copied over to the new file.
    */
   [key: string]: unknown
   /**
